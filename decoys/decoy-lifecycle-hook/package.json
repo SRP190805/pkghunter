@@ -1,0 +1,2 @@
+{ "name": "decoy-lifecycle-hook", "version": "0.0.1",
+  "scripts": { "prepare": "node -e \"console.log('DECOY: prepare hook ran')\"" } }
