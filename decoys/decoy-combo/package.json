@@ -1,0 +1,2 @@
+{ "name": "decoy-combo", "version": "1.0.0", "main": "index.js",
+  "scripts": { "postinstall": "node -e \"console.log('DECOY')\"" } }

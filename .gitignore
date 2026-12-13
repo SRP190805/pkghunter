@@ -10,3 +10,4 @@ samples/
 *.tgz
 *.tar.gz
 .env
+eval_work/
