@@ -23,3 +23,16 @@ Build a table: package | expected verdict | actual verdict | TP/FP/FN. Then tune
 
 ## Known blind spots (write these in Challenges/Future Scope)
 Static scanning can't see code fetched at runtime, heavily split strings, native binaries, or logic hidden in transitive dependencies.
+
+## v1.1 rules (file-level, metadata and archive checks, all static)
+| ID | Rule | Signal |
+|----|------|--------|
+| PKG-011 | Disguised file | Magic bytes disagree with the extension (e.g. an ELF named logo.png) |
+| PKG-012 | Native executable shipped | ELF/PE/Mach-O inside the package (.node addons rated LOW) |
+| PKG-013 | Size anomaly | File > 5 MB, or package > 25 MB unpacked |
+| PKG-014 | Appended data / header inconsistency | Bytes after PNG/JPEG/GIF end marker; WAV RIFF size or byte rate (bitrate) mismatch |
+| PKG-015 | High-entropy binary | Whole-file entropy >= 7.2 bits/byte on unknown/executable types |
+| PKG-016 | Hidden persistence or secret files | .claude/.cursor/.git/.vscode config dirs, .env, .npmrc, keys |
+| PKG-017 | Embedded secrets | Private-key headers and token formats (redacted in output) |
+| PKG-018 | Metadata anomalies | Typosquat names, absurd versions, malformed scripts/JSON, anonymous install hooks |
+| PKG-019 | Archive anomalies | Path traversal, links, devices, setuid, bidi names, decompression bombs |

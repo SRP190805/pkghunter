@@ -17,9 +17,9 @@ class Finding:
     title: str
     severity: Severity
     file: str          # path relative to package root
-    evidence: str      # SHORT snippet only (truncate to ~120 chars)
-    explanation: str   # why this matters, in YOUR words
-    mitre: str = ""    # optional ATT&CK technique id, e.g. "T1195.002"
+    evidence: str      # SHORT snippet only
+    explanation: str   # why this matters
+    mitre: str = ""    # optional ATT&CK technique id
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -31,4 +31,5 @@ class Finding:
 class PackageContext:
     root: Path
     manifest: dict
-    files: list  # list[Path]: text-like files safe to read (never executed)
+    files: list            # text-like files safe to read (never executed)
+    manifest_error: str = ""
