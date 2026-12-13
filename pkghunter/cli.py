@@ -7,9 +7,10 @@ from pathlib import Path
 from .models import PackageContext
 from .checks import CHECKS
 from .scoring import score
+from .report import write_markdown
 
 TEXT_EXT = {".js", ".mjs", ".cjs", ".json", ".sh", ".ts", ".py"}
-MAX_BYTES = 2_000_000  # never slurp huge files
+MAX_BYTES = 2_000_000
 
 
 def load_context(root: Path) -> PackageContext:
@@ -21,7 +22,7 @@ def load_context(root: Path) -> PackageContext:
     files = [
         p for p in root.rglob("*")
         if p.is_file()
-        and not p.is_symlink()                 # never follow symlinks out of the package
+        and not p.is_symlink()
         and p.suffix in TEXT_EXT
         and p.stat().st_size <= MAX_BYTES
         and "node_modules" not in p.parts
@@ -40,6 +41,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="pkghunter", description=__doc__)
     ap.add_argument("path", type=Path, help="unpacked package directory")
     ap.add_argument("--json", type=Path, help="write JSON report to this path")
+    ap.add_argument("--md", type=Path, help="write a Markdown report to this path")
     args = ap.parse_args(argv)
 
     ctx = load_context(args.path)
@@ -56,6 +58,9 @@ def main(argv=None) -> int:
         args.json.write_text(json.dumps(
             {"package": ctx.manifest.get("name"), "result": result,
              "findings": [f.to_dict() for f in findings]}, indent=2))
+    if args.md:
+        args.md.parent.mkdir(parents=True, exist_ok=True)
+        write_markdown(args.md, ctx.manifest.get("name", args.path.name), result, findings)
     return 2 if result["verdict"] in ("HIGH", "CRITICAL") else 0
 
 
